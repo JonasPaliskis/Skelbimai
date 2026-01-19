@@ -53,6 +53,7 @@ adsForm.addEventListener("submit", (e) => {
     .then((data) => {
         console.log(data);
         alert("skelbimas sukurtas!");
+        
         getAllAds();
     })
     .catch((err) => console.error(err));

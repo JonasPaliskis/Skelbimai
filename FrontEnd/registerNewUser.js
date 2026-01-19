@@ -26,7 +26,8 @@ registerForm.addEventListener("submit", (e) => {
       console.log(data)
       getAllAds();
       getAllCats();
-      alert("user registerd sucsesfully")
+      alert("user registerd sucsesfully");
+      location.reload();
   })
   .catch((err) => console.error(err));
 });

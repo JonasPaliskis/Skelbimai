@@ -72,12 +72,14 @@ const displayAd = (ad, tokenData) => {
 
     // adsList.forEach(ad => {
         const card = document.createElement("div");
-        card.classList.add("card");
-        card.style.border = "1px solid black";
-        card.style.margin = "20px";
-        card.style.padding = "20px";
+        card.classList.add('bg-light', 'm-2', 'p-2');
+        // card.classList.add("card");
+        // card.style.border = "1px solid black";
+        // card.style.margin = "20px";
+        // card.style.padding = "20px";
         
         const userName = document.createElement("h6");
+
         userName.textContent = ad.userName;
         console.log(ad);
 
@@ -111,67 +113,81 @@ const displayAd = (ad, tokenData) => {
         price.textContent = `Price: ${ad.price} Eur`;
 
 
-        card.append(userName, title, category, description);
+        card.append(userName, title, price, category, description);
         adsContainer.append(card);
 
+        if(tokenData){
+            if( loggedInUserId && loggedInUserId.toString() === ad.userID.toString() || tokenData.role === 'admin'){
+                const buttonsContainer = document.createElement("div");
+                buttonsContainer.setAttribute("class", "adButtonsContainer");
+
+                const editBtn = document.createElement("button");
+                editBtn.textContent = "EDIT";
+                // editBtn.classList.add("edit");
+                editBtn.classList.add("btn","btn-warning");
+
+                editBtn.setAttribute("data-id", ad._id);
+
+                // const all_ad_edit_btn = document.querySelectorAll(".edit");
 
 
+                    editBtn.addEventListener("click", (eve) => {
 
+                    
+                        console.log("Edit ad id:",eve.currentTarget.getAttribute("data-id"));
+                        edit_ad_by_id(
+                            eve.currentTarget.getAttribute("data-id"),
+                            tokenData.token
+                        );
+                    });
 
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "DELETE";
+                // deleteBtn.classList = "delete";
+                deleteBtn.classList.add("btn","btn-danger");
+                deleteBtn.setAttribute("data-id", ad._id);
 
-        if(loggedInUserId && loggedInUserId.toString() === ad.userID.toString() || tokenData.role === 'admin'){
-            const buttonsContainer = document.createElement("div");
-            buttonsContainer.setAttribute("class", "adButtonsContainer");
+                buttonsContainer.append(editBtn, deleteBtn);
+                card.append(buttonsContainer)
 
-            const editBtn = document.createElement("button");
-            editBtn.textContent = "EDIT";
-            editBtn.classList.add("edit");
-            editBtn.setAttribute("data-id", ad._id);
+                    deleteBtn.addEventListener("click", (eve) => {
 
-            // const all_ad_edit_btn = document.querySelectorAll(".edit");
+                        console.log("DELETE ad id:",eve.currentTarget.getAttribute("data-id"));
+                        delete_by_id(
+                            eve.currentTarget.getAttribute("data-id"),
+                            tokenData.token,
+                            "ads"
+                        );
+                    });
 
-
-                editBtn.addEventListener("click", (eve) => {
-
-                  
-                    console.log("Edit ad id:",eve.currentTarget.getAttribute("data-id"));
-                    edit_ad_by_id(
-                        eve.currentTarget.getAttribute("data-id"),
-                        tokenData.token
-                    );
-                });
-
-            const deleteBtn = document.createElement("button");
-            deleteBtn.textContent = "DELETE";
-            deleteBtn.classList.add("delete");
-            deleteBtn.setAttribute("data-id", ad._id);
-
-            buttonsContainer.append(editBtn, deleteBtn);
-            card.append(buttonsContainer)
-
-                deleteBtn.addEventListener("click", (eve) => {
-
-                    console.log("DELETE ad id:",eve.currentTarget.getAttribute("data-id"));
-                    delete_by_id(
-                        eve.currentTarget.getAttribute("data-id"),
-                        tokenData.token,
-                        "ads"
-                    );
-                });
-
-            
+            }
         }
 
 
-        const seeAdCommentsBtn = document.createElement("button");
-        const comments_div = document.createElement("div");  
-        comments_div.id = `Comments_${ad._id}`;  
 
-        card.append(seeAdCommentsBtn, comments_div);
+        
+
+
+        const seeAdCommentsBtn = document.createElement("button");
+        seeAdCommentsBtn.classList.add("btn","btn-primary");
+        const comments_div = document.createElement("div");  
+        const add_comments_div = document.createElement("div");  
+        comments_div.id = `Comments_${ad._id}`;
+        const closeAdCommentsBtn = document.createElement("button");
+        closeAdCommentsBtn.classList.add("btn","btn-primary");
+
+        const AddAdCommentsBtn = document.createElement("button");
+        AddAdCommentsBtn.classList.add("btn","btn-primary");
+
+        card.append(seeAdCommentsBtn, closeAdCommentsBtn, AddAdCommentsBtn, add_comments_div, comments_div);
 
 
         seeAdCommentsBtn.textContent = "See comments";
-        seeAdCommentsBtn.classList.add("Ad_Comments");
+        AddAdCommentsBtn.textContent = "Commnet";
+
+        // seeAdCommentsBtn.classList.add("Ad_Comments");
+        closeAdCommentsBtn.textContent = "Close comments";
+
 
         seeAdCommentsBtn.setAttribute("data-id", ad._id);
 
@@ -180,6 +196,12 @@ const displayAd = (ad, tokenData) => {
                 console.log("See Ads comments id:",eve.currentTarget.getAttribute("data-id"));
 
                 getAllAdComs(eve.currentTarget.getAttribute("data-id"));
+               
+        });
+
+        closeAdCommentsBtn.addEventListener("click", (eve) => {
+
+                comments_div.innerHTML = '';
                
         });
     }; //);

@@ -5,111 +5,109 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
 </head>
-<body>
+<body style="background-color: rgb(31, 31, 31);">
     <h2 id="Greeting"></h2>
-    <button id="signOut">Atsijungti</button>
-    <div style="display: flex">
-        <form id="registerForm">
-            <h2>Registracija</h2>
-            
-            <label for="usernameInputReg">Vartotojo vardas</label>
-            <input type="text" id="usernameInputReg" name="username" required/>
-            <br />
-            
-            <label for="emailInputReg">El. paštas</label>
-            <input type="email" id="emailInputReg" name="email" required/>
-            <br />
-            
-            <label for="passwordInputReg">Slaptažodis</label>
-            <input type="password" id="passwordInputReg" name="password" required/>
-            <br />
-            
-            <button type="submit" id="submitReg">Registruotis</button>
-        </form>
+    <button id="signOut" class="btn btn-danger">Atsijungti</button>
+    <div class="bg-secondary-subtle rounded-4 p-4 m-2">
+        <div class="d-flex justify-content-center">
+            <form id="registerForm" class="p-3">
+                <h2>Registracija</h2>
 
-        <form id="loginForm">
-            <h2>Prisijungimas</h2>
-            
-            
-            <label for="emailInputLog">El. paštas</label>
-            <input type="email" id="emailInputLog" name="email" required/>
-            <br />
-            
-            <label for="passwordInputLog">Slaptažodis</label>
-            <input type="password" id="passwordInputLog" name="password" required/>
-            <br />
-            
-            <button type="submit" id="submitLog">Prisijungti</button>
-        </form>
+                <div class="mb-3 bg-light">
+                    <label for="usernameInputReg" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="usernameInputReg" name="username" required/>
 
+                </div>
+                <div class="mb-3">
+                    <label for="emailInputReg" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="emailInputReg" name="email" required/>
+                </div>
+                <div class="mb-3">
+                    <label for="passwordInputReg">Password</label>
+                    <input type="password" class="form-control" id="passwordInputReg" name="password" required/>
+                </div>
+                
+                <button type="submit"  class="btn btn-primary" id="submitReg">Registruotis</button>
+            </form>
 
-        <form id="adsForm">
-            <h2>Sukuriti skelbima</h2>
+            <form id="loginForm" class="p-3">
+                <h2>Prisijungimas</h2>
 
-            <label for="titleInput">Pavadinimas</label>
-            <input type="text" name="title" id="titleInput" required>
-            <br>
-            <label for="descriptionInput">Aprasymas</label>
-            <input type="text" name="description" id="descriptionInput" required>  
-            <br>
-            <label for="priceInput">Kaina</label>
-            <input type="text" name="price" id="priceInput" required>  
-            <br>
-            <label for="categoryInput">Kategorija</label>
-            <select name="categorija" id="categorySelect" required>
+                <div class="mb-3">
+                
+                    <label for="emailInputLog" class="form-label">El. paštas</label>
+                    <input type="email" class="form-control" id="emailInputLog" name="email" required/>
+                </div>
 
-            </select>
-            <button type="submit" id="createAd">submit</button>
-            <button type="button" id="editAd" >edit</button>
-
-        </form>
-
-        <form id="catForm">
-            <h2>Sukuriti Kategorija</h2>
-
-            <label for="catTitleInput">Pavadinimas</label>
-            <input type="text" name="title" id="catTitleInput">
-            <br>
-            <button type="submit" id="createCat">submit</button>
-            <button type="button" id="editCat" >edit</button>
+                <div class="mb-3">
+                    <label for="passwordInputLog" class="form-label">Slaptažodis</label>
+                    <input type="password" class="form-control" id="passwordInputLog" name="password" required/>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="submitLog">Prisijungti</button>
+            </form>
 
 
-        </form>
+            <form id="adsForm" class="p-3">
+                <h2>Sukuriti skelbima</h2>
+
+                <div class="mb-3">
+                    <label for="titleInput" class="form-label">Pavadinimas</label>
+                    <input type="text" name="title" class="form-control" id="titleInput" required>
+                </div>
+                <div class="mb-3">
+                    <label for="descriptionInput" class="form-label">Aprasymas</label>
+                    <input type="text" name="description" class="form-control" id="descriptionInput" required>  
+                </div>
+                <div class="mb-3">
+                    <label for="priceInput" class="form-label">Kaina</label>
+                    <input type="text" name="price" class="form-control" id="priceInput" required>  
+                </div>
+                <div class="mb-3">
+                    <label for="categoryInput" class="form-label">Kategorija</label>
+                    <select name="categorija" class="form-select" id="categorySelect" required>
+                    </select>
+
+                </div>
+                <button type="submit" id="createAd"  class="btn btn-primary">submit</button>
+                <button type="button" id="editAd" class="btn btn-warning">edit</button>
+
+            </form>
+
+            <form id="catForm" class="p-3">
+                <h2>Create Category</h2>
+                <div class="mb-3">
+                    <label for="catTitleInput" class="form-label">Pavadinimas</label>
+                    <input type="text" name="title" class="form-control" id="catTitleInput">
+                </div>
+                <button type="submit" class="btn btn-primary" id="createCat">submit</button>
+                <button type="button" class="btn btn-warning" id="editCat" >edit</button>
+            </form>
+        </div>
     </div>
 
-    <fieldset>
-        <div id="selectFindByCat">
-            <div>
-                <input type="radio" id="huey" name="category" value="huey" checked />
-                <label for="huey">Huey</label>
-            </div>
-
-            <div>
-                <input type="radio" id="dewey" name="category" value="dewey" />
-                <label for="dewey">Dewey</label>
-            </div>
-
-            <div>
-                <input type="radio" id="louie" name="category" value="louie" />
-                <label for="louie">Louie</label>
-            </div>
-        </div>
-
+    <form class="bg-secondary-subtle rounded-4 p-4 m-2">
         <div>
-            <input type="radio" id="allCatAds" name="category" value="all" checked/>
-            <label for="allCatAds">all</label>
+            <div id="selectFindByCat">
+            </div>
+
+            <div>
+                <input type="radio" id="allCatAds" class="form-check-input" name="category" value="all" checked/>
+                <label for="allCatAds"  class="form-check-label">all</label>
+            </div>
         </div>
 
-        <button id="search_btn">
-            Ieskoti
+        <button id="search_btn" class="btn btn-dark">
+            Find
         </button>
 
-    </fieldset>
-      
+    </form>
 
     <div class="myAdsContainer"></div>
-    <div class="myCategoryContainer"></div> 
+    <div class="myCategoryContainer"style="display: flex;"></div> 
     <div id="catContainer" ></div> <!-- style="display: blocks" -->
     <div id="adsContainer" ></div> <!-- style="display: blocks" -->
 

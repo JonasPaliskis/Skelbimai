@@ -1,5 +1,4 @@
 
-const Greeting = document.getElementById("Greeting");
 
 // ========================= gauti TOKEN is LS ============================
 const dataFromLS = () => {
@@ -120,16 +119,54 @@ import { adsForm } from "./createAd.js";
 
 import { catForm } from "./createCat.js";
 
+const signOut = document.getElementById("signOut");
 
-// ========================= DELETE Istrinimas ============================
+function userReaload() {
+    const tokenData = JSON.parse(localStorage.getItem("token"));
+            console.log("tokenData: ", tokenData);
 
+    // const registerForm = document.getElementById("registerForm");
+    // const loginForm = document.getElementById("loginForm");
+    // const catForm = document.getElementById("catForm");
+    const catContainer = document.getElementById("catContainer");
+
+    if (tokenData && tokenData.role !== 'admin') {
+        registerForm.style.display = 'none';
+        loginForm.style.display = 'none';
+        catForm.style.display = 'none';
+        catContainer.style.display = 'none';
+        adsForm.style.display = '';
+        signOut.style.display = '';
+
+    } else if ( tokenData && tokenData.role === 'admin') {
+        registerForm.style.display = 'none';
+        loginForm.style.display = 'none';
+        catForm.style.display = '';
+        catContainer.style.display = '';
+        adsForm.style.display = '';
+        signOut.style.display = '';
+
+
+
+    } else {
+        registerForm.style.display = '';
+        loginForm.style.display = '';
+        catForm.style.display = 'none';
+        catContainer.style.display = 'none';
+        adsForm.style.display = 'none';
+        signOut.style.display = 'none';
+
+    }
+}
+userReaload();
 
 // ========================= LOG OUT Atsijungimas Paskiros ============================
-const signOut = document.getElementById("signOut");
 
 signOut.addEventListener("click", () => {
     localStorage.removeItem("token");
     alert("Vartotojas atjungtas");
 
     getAllAds();
+    userReaload();
+
 });

@@ -48,6 +48,7 @@ const displayCat = (catList) => {
 
     catList.forEach(cat => {
         const card = document.createElement("div");
+        card.classList.add('m-3', 'p-3', 'bg-white', 'rounded-4')
         const selectOptionCat = document.createElement("option");
 
             selectOptionCat.textContent = `${cat.title}`;
@@ -73,9 +74,12 @@ const displayCat = (catList) => {
         selectCat.id = `${cat._id}`;
         selectCat.type = 'radio';
         selectCat.name = 'category';
+        selectCat.classList.add("form-check-input");
 
         selectCatLabel.textContent = `${cat.title}`;
         selectCatLabel.id = `${cat._id}`;
+        selectCatLabel.classList.add("form-check-label");
+
 
         selectCat.setAttribute("data-id", cat._id);
 
@@ -96,7 +100,7 @@ const displayCat = (catList) => {
 
             const editBtn = document.createElement("button");
             editBtn.textContent = "EDIT";
-            editBtn.classList.add("edit");
+            editBtn.classList.add("btn","btn-warning");
             editBtn.setAttribute("data-id", cat._id);
 
             editBtn.addEventListener("click", (eve) => {
@@ -110,7 +114,9 @@ const displayCat = (catList) => {
 
             const deleteBtn = document.createElement("button");
             deleteBtn.textContent = "DELETE";
-            deleteBtn.classList.add("delete");
+            // deleteBtn.classList.add("delete");
+            deleteBtn.classList.add("btn","btn-danger");
+
             deleteBtn.setAttribute("data-id", cat._id);
 
             buttonsContainer.append(editBtn, deleteBtn);

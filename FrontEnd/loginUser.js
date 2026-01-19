@@ -2,7 +2,7 @@
 const loginForm = document.getElementById("loginForm");
 const emailInputLog = document.getElementById("emailInputLog");
 const passwordInputLog = document.getElementById("passwordInputLog");
-const submitLog = document.getElementById("submitLog");
+// const submitLog = document.getElementById("submitLog");
 
 const Greeting = document.getElementById("Greeting");
 
@@ -27,13 +27,15 @@ loginForm.addEventListener("submit", (e) => {
         // alert("user registerd sucsesfully")
         localStorage.setItem("token", JSON.stringify(data))
 
-        Greeting.innerText = `Labas, ${data.username}`;
+        Greeting.textContent = `Labas, ${data.username}`;
 
         loginForm.reset();
 
         //2Cia turi uzkrauti,buti visi skelabimai
         getAllAds();
         getAllCats()
+        location.reload();
+
     })
     .catch((err) => console.error(err));
 });
